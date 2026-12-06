@@ -44,12 +44,14 @@
       "Sources/SwiftAIMistral/MistralStreamingTranscriptionModel.swift",
       "Sources/SwiftAIMistral/MistralTools.swift",
       "Sources/SwiftAIMistral/MistralTranscriptionModel.swift",
-      "Sources/SwiftAIMistral/MistralVoiceSessions.swift"
+      "Sources/SwiftAIMistral/MistralVoiceSessions.swift",
+      "Sources/SwiftAIMistral/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Tests/SwiftAIMistralTests/FixtureDownloadTransport.swift",
       "Tests/SwiftAIMistralTests/MistralChatUpstreamParityTests.swift",
       "Tests/SwiftAIMistralTests/MistralLanguageAndEmbeddingTests.swift",
+      "Tests/SwiftAIMistralTests/MistralMultimodalToolResultUpstreamTests.swift",
       "Tests/SwiftAIMistralTests/MistralStreamingAndOptionsTests.swift",
       "Tests/SwiftAIMistralTests/MistralTests.swift",
       "Tests/SwiftAIMistralTests/TestSupport.swift",

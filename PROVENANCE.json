@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-mistral",
-  "version": "1.3.2",
-  "releaseID": "weekly-upstream-20261129",
+  "version": "1.4.0",
+  "releaseID": "weekly-upstream-20261206",
   "source": {
-    "commit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
-    "baseCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
     "workingTree": false,
-    "inputsSHA256": "7b87daacc31cbe46864627971576e9bbc663756ee41617776d89e8f269e36151"
+    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.6.0"
+      "from": "1.9.0"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261129",
-      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/mistral 4.0.89 to 4.0.91. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
-      "compatibility": "Source-compatible request identity refresh."
+      "id": "weekly-upstream-20261206",
+      "notes": "Send text, images and PDF content in Chat Completions tool results and preserve serialized content in Conversations. Preserve advertised model availability. Upstream evidence reviewed against @ai-sdk/mistral 4.0.95.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0. Chat Completions sends structured tool content as native text and file parts."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-mistral",
   "upstream": [
     {
       "name": "@ai-sdk/mistral",
-      "reviewedVersion": "4.0.91",
+      "reviewedVersion": "4.0.95",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.mistral`, `MistralLanguageModel`, `MistralEmbeddingModel`, `MistralTranscriptionModel`, `MistralSpeechModel`, `PerplexityMistralUpstreamTests.swift`; 2026-11-29 delta: Docs/Archive/WeeklyUpstreamAudit20261129.json",
+      "evidence": "`AIProviders.mistral`, `MistralLanguageModel`, `MistralEmbeddingModel`, `MistralTranscriptionModel`, `MistralSpeechModel`, `PerplexityMistralUpstreamTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-Wjv9vJIxFlEJC8Vfs2GRTmgRMo/+QNn7i+7UZdBmfMzzbmEpfkN/aIRZCRY3Uy+0pRgs2vWOWxkSIVlGyvLI0w==",
-      "sourceRef": "npm:@ai-sdk/mistral@4.0.91",
-      "testRef": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+      "archiveIntegrity": "sha512-VOydxCgZxTfikv7R+I2EFx4S7hNrKYEWDm4CzMcgO99N+sRe0RFIGVDK3t/fMdchGcwGTUmYji1FDuyinrdk/w==",
+      "sourceRef": "npm:@ai-sdk/mistral@4.0.95",
+      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -42,7 +42,7 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "2026-11-29 examined published source, wire and declaration changes against the exact release test files. See Docs/Archive/WeeklyUpstreamAudit20261129.json for translated cases, unchanged coverage and limits."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -61,7 +61,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Porting/map.json",
-      "sha256": "3afcd47a0d84831462279218be8f0f204bec15a8f465a5b5937ab4c2bc8a1fad"
+      "sha256": "84d38eaf81a061708898b20fae7b7a4984a383e9f0237e475e14f502861bad60"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/README.md",
@@ -89,15 +89,15 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/MistralMessageParsing.swift",
-      "sha256": "f1ec0f57c82caebe273c334351a5c7f0681945023226ba5ea8eada0c4856fce3"
+      "sha256": "e7164604b9f45b7036ad92b5fcd278f5e8aae6bb4455b2f0522932964c35c469"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/MistralModels.swift",
-      "sha256": "5db8c687423e7149406a416218573d06229227e864e7c8b5938e32acb67b619a"
+      "sha256": "3b7264fc74e2e5815723f9b6f22639151a91fc06984250b5f1f2cbe80e90b003"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/MistralProvider.swift",
-      "sha256": "1c709cef79ec074e06933e4f824cc86576ffbc0240e1fc6f91f794b791e0d95d"
+      "sha256": "b28d95105cb81a3555e393c1257d4d52fe9b094ea72f7d6fcaefb7308515b463"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/MistralSpeechModel.swift",
@@ -120,6 +120,10 @@
       "sha256": "98e658ba164ebb0d526b1cf0473d499aa7dee81469d04971098797462ee6cc28"
     },
     {
+      "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/PublishedModelCapabilities.swift",
+      "sha256": "40f45e9a652551cca89146061ee074e69f04d54f31c6236c445722cfae7dad33"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/FixtureDownloadTransport.swift",
       "sha256": "b013a76f42e66f7f9d98df2085e4a95f94227200ed666e12a2074b6f80d57e50"
     },
@@ -129,7 +133,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralLanguageAndEmbeddingTests.swift",
-      "sha256": "e7793a249d4680c9195425d1367175ecc9fdff47477b3257233f80f529c96a9e"
+      "sha256": "e7f4fbc1c630d1212c5bf6168ca39e24641be5c3dcb5509604d967fd3a8975ed"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralMultimodalToolResultUpstreamTests.swift",
+      "sha256": "f7741cc663f3f55e3c78f106b6ce1f74f021d69f1d288ff04f0714f96dc0952f"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralStreamingAndOptionsTests.swift",
@@ -137,7 +145,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralTests.swift",
-      "sha256": "c39b624c7a9466e5dc1938547211f21f46a9ff416d97811f9cbb767d8fe39a80"
+      "sha256": "0ac5c7785225eb4029e0338d1d14b5f20b92bcc1fc7e19a18ea363e29827b964"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/TestSupport.swift",
