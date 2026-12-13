@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0
+## 1.4.1
 
-- Send text, images and PDF content in Chat Completions tool results and preserve serialized content in Conversations. Preserve advertised model availability. Upstream evidence reviewed against @ai-sdk/mistral 4.0.95.
-  Compatibility: Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0. Chat Completions sends structured tool content as native text and file parts.
+- Separate Mistral reasoning tokens from text tokens on completed and streamed chat responses. Preserve the raw usage object.
+  Compatibility: Total output tokens are unchanged. Text tokens now exclude reasoning when the provider supplies a reasoning count.
