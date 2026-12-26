@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "@ai-sdk/mistral",
-      "reviewedVersion": "4.0.99",
+      "reviewedVersion": "4.0.107",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.mistral`, `MistralLanguageModel`, `MistralEmbeddingModel`, `MistralTranscriptionModel`, `MistralSpeechModel`, `PerplexityMistralUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-mistral/Porting/map.json and the package test suite. Matching-release comparison for 4.0.99 to 4.0.107.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-seDyJ52aYBWGogZGt/ZU4n27PZp58WehJKkAymizJqtxejIsQzWFG6eSqVih+6QURvh7g9fLIUg2I9qbTEAT1Q==",
-      "sourceRef": "npm:@ai-sdk/mistral@4.0.99",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-PhC7E2H+mKiJw3ETIPpmFDahsSUK0QTTgeQIspaEJQb+pRTIrTVr1/i+JivBJwQctmmtWBnTA72PS2iP74HT1A==",
+      "sourceRef": "npm:@ai-sdk/mistral@4.0.107",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -19,7 +19,7 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Chat and stream usage now split reasoning from text and preserve raw usage. Null reasoning remains absent and text is clamped at zero."
+      "contractReview": "Add Mistral 5 Flash and Nano capability rows and map their supported reasoning efforts."
     }
   ]
 }

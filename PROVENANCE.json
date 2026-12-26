@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-mistral",
-  "version": "1.4.1",
-  "releaseID": "weekly-upstream-20261213",
+  "version": "1.4.2",
+  "releaseID": "weekly-upstream-20261226",
   "source": {
-    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
-    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "commit": "de4bb67254b318779294899983b4e5a98763f260",
+    "baseCommit": "de4bb67254b318779294899983b4e5a98763f260",
     "workingTree": false,
-    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
+    "inputsSHA256": "424cac97e85355c293be45c1bcdd3ef6a08b370de9a384694957c29e7a03ae53"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.9.0"
+      "from": "2.0.0"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261213",
-      "notes": "Separate Mistral reasoning tokens from text tokens on completed and streamed chat responses. Preserve the raw usage object.",
-      "compatibility": "Total output tokens are unchanged. Text tokens now exclude reasoning when the provider supplies a reasoning count."
+      "id": "weekly-upstream-20261226",
+      "notes": "Expose reasoning settings for Mistral 5 Flash and Nano.",
+      "compatibility": "Use a supported reasoning effort or inspect request warnings. Requires SwiftAI core 2.0.0."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-mistral",
   "upstream": [
     {
       "name": "@ai-sdk/mistral",
-      "reviewedVersion": "4.0.99",
+      "reviewedVersion": "4.0.107",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.mistral`, `MistralLanguageModel`, `MistralEmbeddingModel`, `MistralTranscriptionModel`, `MistralSpeechModel`, `PerplexityMistralUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-mistral/Porting/map.json and the package test suite. Matching-release comparison for 4.0.99 to 4.0.107.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-seDyJ52aYBWGogZGt/ZU4n27PZp58WehJKkAymizJqtxejIsQzWFG6eSqVih+6QURvh7g9fLIUg2I9qbTEAT1Q==",
-      "sourceRef": "npm:@ai-sdk/mistral@4.0.99",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-PhC7E2H+mKiJw3ETIPpmFDahsSUK0QTTgeQIspaEJQb+pRTIrTVr1/i+JivBJwQctmmtWBnTA72PS2iP74HT1A==",
+      "sourceRef": "npm:@ai-sdk/mistral@4.0.107",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -42,7 +42,7 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Chat and stream usage now split reasoning from text and preserve raw usage. Null reasoning remains absent and text is clamped at zero."
+      "contractReview": "Add Mistral 5 Flash and Nano capability rows and map their supported reasoning efforts."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -85,7 +85,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/MistralLanguageOptions.swift",
-      "sha256": "8fef30516f801e895d2481a983d32215605bf2b8d0913ed6119715c810067bff"
+      "sha256": "f93ff18592ca0a492ec4b1352b4b2ee3e46436951288e4f208ab35ba115813db"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/MistralMessageParsing.swift",
@@ -97,7 +97,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/MistralProvider.swift",
-      "sha256": "0457c8462e190c1784e12e7f0309072e44f2484feca6c4f52737f63416790938"
+      "sha256": "8067a2519e076cf78a69ef048d052692cad05410fe01dc95f3c54ee109e5367d"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/MistralSpeechModel.swift",
@@ -121,7 +121,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Sources/SwiftAIMistral/PublishedModelCapabilities.swift",
-      "sha256": "fc203b0b11f4fb17bf01cde9190f622251f1ba4683ce7606f1c513d2e08835b9"
+      "sha256": "ca52dd5f2fb8a75731e0ca609bf743ef2ff13a2994bd66ad4cdcd6ed4df51449"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/FixtureDownloadTransport.swift",
@@ -141,7 +141,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralLanguageAndEmbeddingTests.swift",
-      "sha256": "f1b2408caa94e0f5cdcb9627a62fa517124623d95c27bca4b10475cdbd55bef4"
+      "sha256": "4a8949a5c45d41aed8284d3a2caeeb5bb1920ee16eb4e02abfa28dec568856fc"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralMultimodalToolResultUpstreamTests.swift",
@@ -157,7 +157,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralTests.swift",
-      "sha256": "b5a31026e9f4dab2e9a8bce27bd86669b863f3717831561483c88f39a24f02ab"
+      "sha256": "5a15785f30e3dfab017f8091bcedc83677527b8c7efa7d1f7640a87d87d2e71e"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/TestSupport.swift",
@@ -165,7 +165,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/Weekly20261101MistralTests.swift",
-      "sha256": "79c77e64b107a7ff66edd5773265fa6f1ff2fe836bb5aa9ba55346971b970255"
+      "sha256": "7d6307d3ded07621dbb349aa3640300c2c94614ee8802873e42192617962ba53"
     },
     {
       "canonicalPath": "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/Weekly20261108MistralTests.swift",

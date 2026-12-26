@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.1
+## 1.4.2
 
-- Separate Mistral reasoning tokens from text tokens on completed and streamed chat responses. Preserve the raw usage object.
-  Compatibility: Total output tokens are unchanged. Text tokens now exclude reasoning when the provider supplies a reasoning count.
+- Expose reasoning settings for Mistral 5 Flash and Nano.
+  Compatibility: Use a supported reasoning effort or inspect request warnings. Requires SwiftAI core 2.0.0.
